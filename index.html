@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study IELTS With Long</title>
+  <meta name="theme-color" content="#0B5CFF" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.tailwindcss.com https://unpkg.com; connect-src 'self' https://generativelanguage.googleapis.com https://api.groq.com; media-src 'self' blob: data:; img-src 'self' data: blob:;" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('siwl_theme');
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="pc-only-notice" role="status">
+    Web này chỉ dành cho máy tính. Hãy mở trên màn hình rộng từ 1024px.
+  </div>
+
+  <!-- VIP Luxury Floating Navbar — Study IELTS With Long -->
+  <div class="vip-progress" id="scroll-progress" aria-hidden="true"></div>
+  <header class="vip-nav" id="vipNavbar" role="banner">
+    <button id="btn-home" type="button" class="vip-brand" aria-label="Study IELTS With Long">
+      <span class="vb-emblem" id="vipBrandEmblem" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+      </span>
+      <span class="vb-wordmark">
+        <span class="vb-study">Study</span>
+        <span class="vb-ielts-wrap"><span class="vb-ielts">IELTS</span><svg class="vb-swoosh" viewBox="0 0 88 8" preserveAspectRatio="none" fill="none"><path d="M2 5.2C26 1.4 62 1.4 86 5.2" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="vb-sub">With Long</span>
+      </span>
+      <span class="vb-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+
+    <div class="vip-cluster">
+      <nav class="vip-pill vip-tabs" aria-label="Main navigation">
+        <button type="button" data-nav="dashboard" class="vip-tab is-active">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v1a7 7 0 01-14 0v-1M12 18v4"/></svg>
+          <span class="vip-tab-txt">Studio</span>
+        </button>
+        <button type="button" data-nav="topics" class="vip-tab">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.25v13m0-13C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.25v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.25m0-13C13.2 5.5 14.8 5 16.5 5s3.3.5 4.5 1.25v13C19.8 18.5 18.2 18 16.5 18s-3.3.5-4.5 1.25"/></svg>
+          <span class="vip-tab-txt">Topics</span>
+        </button>
+        <button type="button" data-nav="history" class="vip-tab">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="vip-tab-txt">History</span>
+          <span class="vip-count" id="header-history-count">0</span>
+        </button>
+      </nav>
+
+      <div class="vip-overall-wrap" id="vipOverallWrap">
+        <button type="button" class="vip-pill vip-overall-btn" id="vipOverallBtn" aria-haspopup="true" aria-expanded="false" aria-label="Overall IELTS Speaking Band">
+          <span id="vipOverallBadgeMount" class="vip-scallop-slot"></span>
+          <span class="vip-overall-meta">
+            <span class="vip-overall-label">Overall</span>
+            <span class="vip-overall-sub" id="vipOverallSub">Target 6.5</span>
+          </span>
+          <span class="vip-overall-score" id="vipOverallScore">--</span>
+        </button>
+
+        <div class="vip-overall-pop" id="vipOverallPop" role="dialog" aria-label="Overall Speaking Summary">
+          <div class="ov-head">
+            <div id="popOverallBadgeMount" class="ov-scallop-lg"></div>
+            <div>
+              <div class="ov-title">Overall Speaking</div>
+              <div class="ov-raw" id="popRawAvg">No graded tests yet</div>
+              <div class="ov-delta" id="popTargetDelta">Target 6.5</div>
+            </div>
+          </div>
+          <div class="ov-sec-hdr"><span>Band Breakdown</span><span class="ov-lock">From History</span></div>
+          <div class="ov-grid">
+            <div class="ov-card"><div><span>Fluency FC</span><b id="valFC">--</b></div><div class="ov-trk-sm"><i id="barFC"></i></div></div>
+            <div class="ov-card"><div><span>Lexical LR</span><b id="valLR">--</b></div><div class="ov-trk-sm"><i id="barLR"></i></div></div>
+            <div class="ov-card"><div><span>Grammar GRA</span><b id="valGRA">--</b></div><div class="ov-trk-sm"><i id="barGRA"></i></div></div>
+            <div class="ov-card"><div><span>Pronunc. PR</span><b id="valPR">--</b></div><div class="ov-trk-sm"><i id="barPR"></i></div></div>
+          </div>
+          <div class="ov-hist-hdr"><span>Recent Sessions</span><span id="popSessionsTxt">0 tests</span></div>
+          <div class="ov-hist" id="popHistoryList"></div>
+          <div class="ov-foot">Automatically calculated from your completed Speaking history.</div>
+        </div>
+      </div>
+
+      <button id="btn-open-api" type="button" class="vip-pill vip-api" aria-label="API Settings">
+        <span class="vip-beacon"><span id="api-dot" class="vip-dot"></span></span>
+        <span id="api-label" class="vip-api-label">API Key</span>
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a4 4 0 11-7.535 1.883L3 13.348V17h3v-2h2v-2h1.652l1.465-1.465A3.99 3.99 0 0115 7z"/></svg>
+      </button>
+
+      <button id="btn-theme-toggle" type="button" class="vip-pill vip-theme-btn" aria-label="Toggle theme">
+        <i data-lucide="moon" data-theme-icon="moon" class="w-4 h-4"></i>
+        <i data-lucide="sun" data-theme-icon="sun" class="w-4 h-4 hidden"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Alert Toast (Fixed top-center — zero flow height when hidden!) -->
+  <div id="app-alert" role="alert" aria-live="assertive" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[1300] max-w-xl w-[calc(100%-24px)] shadow-xl rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800 flex items-start justify-between gap-3">
+    <span id="app-alert-text"></span>
+    <button id="btn-dismiss-alert" type="button" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: CONTINUOUS SCROLL HOME (HERO + BENTO + 50 TOPICS) -->
+  <!-- ========================================================= -->
+  <div id="dashboard-view">
+
+    <!-- Full-Bleed Airy Sky Hero (Scroll directly down — NO Enter Studio button!) -->
+    <section class="hero-sky-band">
+      <div class="hero-inner">
+        <div class="space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold" style="background: rgba(255,255,255,0.82); color: #0A1733; border: 1px solid rgba(11,92,255,0.16); backdrop-filter: blur(10px);">
+            <span class="w-2 h-2 rounded-full bg-[#E11D48]"></span>
+            <span>Personal IELTS Speaking Studio</span>
+          </div>
+
+          <h1 class="hero-title">
+            Study <span class="accent-blue">IELTS</span><br />
+            With <span class="accent-red">Long.</span>
+          </h1>
+
+          <p class="hero-desc">
+            Built to guide your Speaking practice over 60 focused days. Train daily with full mock tests, estimated band scoring, and a clear structure designed to turn steady effort into your target score.
+          </p>
+
+          <div class="pt-1">
+            <button id="btn-hero-start" type="button" class="hero-cta-start">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+              Start Speaking
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive 10-Expression 2D Character Stage (mounted by assets/hero-character.js) -->
+        <div id="hero-char-mount" class="hero-char-mount"></div>
+      </div>
+
+      <!-- Clean Sleek Single-Sweep Wave Divider (keeps Lofi desk fully visible & flows seamlessly into .lower-studio-band) -->
+      <svg class="hero-wave-bridge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="heroBridgeLine" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--bridge-blue-a)" stop-opacity="0.45" />
+            <stop offset="50%" stop-color="var(--bridge-red-a)" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="var(--bridge-blue-b)" stop-opacity="0.45" />
+          </linearGradient>
+        </defs>
+        <path d="M0 24 C360 54, 1080 0, 1440 28 L1440 56 L0 56 Z" fill="var(--bridge-front)" />
+        <path d="M0 24 C360 54, 1080 0, 1440 28" fill="none" stroke="url(#heroBridgeLine)" stroke-width="2" />
+      </svg>
+    </section>
+
+    <div class="lower-studio-band">
+      <!-- 100% Pure-Code Full-Length Vector Silk Wave Backdrop (0 Lag · Infinite Sharpness!) -->
+      <div class="code-wave-layer" aria-hidden="true">
+        <svg class="wave-svg wave-top" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMin slice">
+          <defs>
+            <linearGradient id="wBlueTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--w-rib-a)"/><stop offset="100%" stop-color="var(--w-rib-b)"/></linearGradient>
+            <linearGradient id="wRedTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="var(--w-red-a)"/><stop offset="100%" stop-color="var(--w-red-b)"/></linearGradient>
+          </defs>
+          <path d="M520 0 C680 150, 980 45, 1440 270 L1440 0 Z" fill="var(--w-veil)"/>
+          <path d="M740 0 C880 135, 1140 60, 1440 210 L1440 0 Z" fill="url(#wBlueTop)"/>
+          <path d="M1010 0 C1120 95, 1280 55, 1440 132 L1440 0 Z" fill="url(#wRedTop)"/>
+          <path d="M360 0 C560 220, 880 60, 1440 315" fill="none" stroke="var(--w-line-blue)" stroke-width="1.4" opacity="0.5"/>
+          <path d="M405 0 C600 205, 920 75, 1440 295" fill="none" stroke="var(--w-line-red)" stroke-width="1.2" opacity="0.48"/>
+          <path d="M450 0 C640 190, 960 90, 1440 276" fill="none" stroke="var(--w-line-blue)" stroke-width="1" opacity="0.35"/>
+          <g fill="none" stroke="var(--w-globe)" stroke-width="1.2" opacity="0.45">
+            <circle cx="132" cy="190" r="88" stroke-dasharray="3 9"/>
+            <circle cx="132" cy="190" r="108" stroke="var(--w-line-red)" stroke-dasharray="2 12" opacity="0.65"/>
+          </g>
+        </svg>
+
+        <svg class="wave-svg wave-mid" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice">
+          <path d="M0 150 C340 40, 620 280, 980 140 C1180 65, 1340 120, 1440 90" fill="none" stroke="var(--w-line-blue)" stroke-width="1.5" opacity="0.34"/>
+          <path d="M0 175 C360 70, 640 305, 1000 165 C1200 90, 1350 140, 1440 112" fill="none" stroke="var(--w-line-red)" stroke-width="1.3" opacity="0.32"/>
+          <path d="M0 202 C380 100, 660 330, 1020 192 C1210 118, 1360 162, 1440 136" fill="none" stroke="var(--w-line-blue)" stroke-width="1" opacity="0.22"/>
+          <path d="M0 440 C260 550, 560 350, 920 490 C1160 580, 1320 480, 1440 440 L1440 640 L0 640 Z" fill="var(--w-veil)" opacity="0.55"/>
+          <g transform="translate(1265, 310)" fill="none" stroke="var(--w-globe)" stroke-width="1.4" opacity="0.48">
+            <circle cx="0" cy="0" r="128"/>
+            <ellipse cx="0" cy="0" rx="52" ry="128"/>
+            <ellipse cx="0" cy="0" rx="96" ry="128"/>
+            <line x1="-128" y1="0" x2="128" y2="0"/>
+            <path d="M-112 -60 Q0 -34 112 -60"/>
+            <path d="M-112 60 Q0 34 112 60"/>
+          </g>
+        </svg>
+
+        <svg class="wave-svg wave-bottom" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="wBlueBot" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="var(--w-rib-b)"/><stop offset="100%" stop-color="var(--w-rib-a)"/></linearGradient>
+            <linearGradient id="wRedBot" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="var(--w-red-b)"/><stop offset="100%" stop-color="var(--w-red-a)"/></linearGradient>
+          </defs>
+          <path d="M0 115 C320 265, 680 95, 1120 250 C1280 305, 1380 265, 1440 230 L1440 460 L0 460 Z" fill="var(--w-veil)"/>
+          <path d="M0 245 C290 365, 580 185, 980 345 C1200 430, 1350 370, 1440 340 L1440 460 L0 460 Z" fill="url(#wBlueBot)"/>
+          <path d="M0 325 C220 400, 440 280, 740 460 L0 460 Z" fill="url(#wRedBot)"/>
+          <path d="M0 190 C360 320, 740 130, 1190 295 C1320 340, 1400 315, 1440 295" fill="none" stroke="var(--w-line-red)" stroke-width="2" opacity="0.58"/>
+          <path d="M0 208 C380 336, 760 148, 1210 312 C1330 356, 1405 332, 1440 314" fill="none" stroke="var(--w-line-blue)" stroke-width="1.3" opacity="0.4"/>
+        </svg>
+      </div>
+
+      <div class="page-container py-10 sm:py-14 space-y-10">
+
+        <!-- 3-Card Bento Study Tracker (Strictly Blue · Red · White!) -->
+        <div id="bento-tracker-mount" class="bento-tracker-grid"></div>
+
+      <!-- Speaking Practice Setup (Clean Native Craft + Fun Quick-Fire Warm-up!) -->
+      <section id="setup-section" class="studio-card spotlight-card setup-showcase p-6 sm:p-7 space-y-5">
+        <canvas data-sticker="confetti-cluster" data-size="54" class="sticker-abs hidden xl:block -top-3 -right-2 opacity-90" aria-hidden="true"></canvas>
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+          <div class="flex items-start sm:items-center gap-4 min-w-0">
+            <canvas data-sticker="speaking-mic-buddy" data-size="92" class="sticker-inline shrink-0" aria-hidden="true"></canvas>
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="badge-academic"><span class="badge-dot"></span>IELTS ACADEMIC · 2026</span>
+                <span id="target-band-pill" class="badge-target">TARGET BAND 6.5+</span>
+              </div>
+              <h2 class="text-2xl font-extrabold tracking-tight" style="color: var(--ink);">Speaking Practice Setup</h2>
+              <p class="text-sm max-w-xl" style="color: var(--ink-muted);">Chọn chế độ thi &amp; chủ đề bên dưới để luyện nói và chấm thẳng từ âm thanh thật.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="inline-flex items-center gap-1 p-1 rounded-full" style="background:var(--surface-subtle);border:1px solid var(--border);" role="group" aria-label="Ví dụ báo cáo hiệu chuẩn">
+              <span class="px-2 text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--ink-muted);">Ví dụ</span>
+              <button id="btn-demo-60" type="button" class="demo-chip">6.0</button>
+              <button id="btn-demo-70" type="button" class="demo-chip">7.0</button>
+              <button id="btn-demo-75" type="button" class="demo-chip">7.5</button>
+            </div>
+            <button id="btn-start-speaking" type="button" class="btn-red px-6 py-2.5 text-sm inline-flex items-center gap-2">
+              <i data-lucide="mic" class="w-4 h-4"></i> Start Speaking
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2" id="part-mode-group">
+            <button type="button" data-part-mode="full" class="mode-pill is-active">Full 3-Part Mock</button>
+            <button type="button" data-part-mode="part_1" class="mode-pill">Part 1 Only</button>
+            <button type="button" data-part-mode="part_2" class="mode-pill">Part 2 Cue Card</button>
+            <button type="button" data-part-mode="part_3" class="mode-pill">Part 3 Only</button>
+          </div>
+          <span class="badge-protip">
+            <span class="badge-protip-tag">PRO TIP</span>
+            <span>Chỉ cấp quyền micro 1 lần cho cả buổi</span>
+          </span>
+        </div>
+
+        <!-- Interactive Daily Quick-Fire Warm-up! -->
+        <div class="warmup-strip relative" id="warmup-strip">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-start gap-3 min-w-0 flex-1">
+              <canvas data-sticker="idea-bulb-buddy" data-size="54" class="sticker-inline hidden sm:block shrink-0" aria-hidden="true"></canvas>
+              <div class="space-y-1.5 min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="warmup-pill">QUICK WARM-UP</span>
+                  <span id="warmup-meta" class="font-mono text-[11px] font-bold" style="color: var(--blue);">PART 1 · AI &amp; Digital Tools</span>
+                </div>
+                <p id="warmup-question" class="text-[15px] font-bold leading-snug" style="color: var(--ink);">What mobile apps do you rely on most during a typical weekday?</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="btn-warmup-listen" type="button" class="btn-outline px-3 py-2 text-xs inline-flex items-center gap-1.5"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe</button>
+              <button id="btn-warmup-hint" type="button" class="btn-outline px-3 py-2 text-xs inline-flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Gợi ý ý tưởng</button>
+              <button id="btn-warmup-spin" type="button" class="btn-blue px-3.5 py-2 text-xs inline-flex items-center gap-1.5"><i data-lucide="dices" class="w-3.5 h-3.5"></i> Spin câu khác</button>
+            </div>
+          </div>
+          <div id="warmup-hints-box" class="hidden pt-3 mt-3 border-t grid grid-cols-1 md:grid-cols-3 gap-2.5" style="border-color: var(--border);"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t" style="border-color: var(--border);">
+          <label class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl" style="background: var(--surface-subtle); border: 1px solid var(--border);">
+            <div>
+              <div class="text-xs font-bold" style="color: var(--ink);">Exam Timer Mode</div>
+              <div class="text-[11px]" style="color: var(--ink-muted);">Practice (tự bấm, ghi lại được) · Real Exam (11–14 phút, không tạm dừng)</div>
+            </div>
+            <select id="select-timer-mode" class="studio-input px-3 py-1.5 text-xs font-bold">
+              <option value="practice">Practice</option>
+              <option value="real">Real Exam (11–14 phút)</option>
+            </select>
+          </label>
+
+          <label class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl" style="background: var(--surface-subtle); border: 1px solid var(--border);">
+            <div>
+              <div class="text-xs font-bold" style="color: var(--ink);">Examiner Voice (Auto-read)</div>
+              <div class="text-[11px]" style="color: var(--ink-muted);">Tự động đọc câu hỏi khi mở từng câu</div>
+            </div>
+            <select id="select-voice-accent" class="studio-input px-3 py-1.5 text-xs font-bold">
+              <option value="en-GB">British (en-GB)</option>
+              <option value="en-US">American (en-US)</option>
+              <option value="en-AU">Australian (en-AU)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- 2-Track Speaking Topic Library (Forecast 50 + Beginner 50) -->
+      <section id="topics-section" class="space-y-4">
+        <div class="topic-track-bar" id="topic-track-switcher" role="tablist" aria-label="Chọn bộ chủ đề luyện nói">
+          <button type="button" role="tab" aria-selected="true" data-topic-track="forecast" class="topic-track-pill is-active">
+            <i data-lucide="flame" class="w-4 h-4"></i>
+            <span>IELTS Forecast</span>
+            <span class="topic-track-count font-mono" id="track-count-forecast">50</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-topic-track="beginner" class="topic-track-pill">
+            <i data-lucide="sprout" class="w-4 h-4"></i>
+            <span>Người mới bắt đầu</span>
+            <span class="topic-track-count font-mono" id="track-count-beginner">50</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <canvas data-sticker="vocab-book-buddy" data-size="72" class="sticker-inline shrink-0" aria-hidden="true"></canvas>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 id="topics-heading" class="text-xl sm:text-2xl font-extrabold tracking-tight" style="color: var(--ink);">50 Speaking Topics</h2>
+                <span id="topics-track-badge" class="badge-bank">FORECAST 50</span>
+                <span id="topics-done-badge" class="badge-done-count font-mono">0 / 50 Done</span>
+              </div>
+              <p id="topic-count-text" class="text-xs" style="color: var(--ink-muted);">50 chủ đề chọn lọc · bấm "Xem câu hỏi" để soi nhanh trước khi thi</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <canvas data-sticker="globe-buddy" data-size="62" class="sticker-inline hidden lg:block shrink-0" aria-hidden="true"></canvas>
+            <input id="topic-search" type="search" placeholder="Search topic..." class="studio-input px-4 py-2 text-sm w-56" />
+            <button id="btn-random-topic" type="button" class="btn-outline px-4 py-2 text-xs inline-flex items-center gap-1.5">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Random
+            </button>
+          </div>
+        </div>
+
+        <div id="category-chips" class="flex flex-wrap gap-2"></div>
+        <div id="topic-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: SPLIT-PANE 2-COLUMN EXAM ROOM                     -->
+  <!-- ========================================================= -->
+  <section id="exam-view" class="hidden studio-wave-backdrop">
+    <div id="exam-wave-slot" class="code-wave-layer" aria-hidden="true"></div>
+    <div class="page-container pt-2 pb-8 space-y-5">
+      <div class="studio-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="exam-part-badge" class="font-mono text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#0656EC] text-white shrink-0">PART 1</span>
+          <div class="min-w-0">
+            <div id="exam-topic-title" class="font-bold text-sm sm:text-base truncate" style="color: var(--ink);"></div>
+            <div id="exam-mode-label" class="text-[11px]" style="color: var(--ink-muted);">Practice Mode</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="exam-progress-text" class="font-mono text-xs font-bold" style="color: var(--blue);">Question 1 / 4</span>
+          <button id="btn-exit-exam" type="button" class="text-xs font-bold text-[#E61C2E] hover:underline">Exit Exam</button>
+        </div>
+      </div>
+
+      <div class="exam-split">
+        <!-- Left Pane: Question + Cue Card + Notes -->
+        <div class="studio-card p-6 sm:p-8 space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1.5 flex-1">
+              <div id="exam-part-subtitle" class="text-xs font-bold" style="color: var(--blue);">Examiner Prompt</div>
+              <h2 id="exam-question-text" class="text-xl sm:text-2xl font-extrabold leading-snug" style="color: var(--ink);"></h2>
+            </div>
+            <button id="btn-replay-q" type="button" class="btn-outline px-3.5 py-2 text-xs inline-flex items-center gap-1.5 shrink-0">
+              <i data-lucide="volume-2" class="w-4 h-4"></i> Replay
+            </button>
+          </div>
+
+          <div id="part2-panel" class="hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="prep-badge" class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-[#FFF1F3] text-[#E11D48] border border-[#FECDD5]">PREP 01:00</span>
+            </div>
+            <div class="cue-box space-y-2.5">
+              <div class="text-sm font-bold" style="color: var(--ink);">You should say:</div>
+              <ul id="part2-bullets" class="list-disc pl-5 space-y-1.5 text-sm" style="color: var(--ink-body);"></ul>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="part2-notes" class="text-xs font-bold" style="color: var(--ink);">Scratchpad Notes</label>
+              </div>
+              <textarea id="part2-notes" rows="4" placeholder="Ghi nhanh từ khóa, ý chính, thì động từ..." class="studio-input w-full p-3.5 text-sm resize-none"></textarea>
+              <button id="btn-skip-prep" type="button" class="btn-blue w-full py-2.5 text-xs">Skip Prep &amp; Start Speaking</button>
+            </div>
+          </div>
+
+          <div id="saved-audio-box" class="hidden rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center gap-3" style="background: var(--blue-soft); border: 1px solid var(--blue-border);">
+            <span class="text-xs font-bold whitespace-nowrap" style="color: var(--blue);">Saved Audio:</span>
+            <audio id="saved-audio-player" controls class="w-full h-9"></audio>
+          </div>
+
+          <!-- Calm 2D IELTS Examiner Stage (1 expression per Part, zero distraction!) -->
+          <div id="exam-examiner-stage" class="exam-examiner-panel is-part-1">
+            <div class="exam-examiner-bubble">
+              <span class="exam-examiner-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="exam-examiner-tip">Answer naturally in 2–4 sentences with a quick reason or example.</span>
+            </div>
+            <div class="exam-examiner-figure">
+              <img id="exam-examiner-img" src="" alt="IELTS Speaking Examiner" decoding="async" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Pane: Live Recording Console -->
+        <div class="rec-console space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span id="rec-dot" class="hidden w-3 h-3 rounded-full bg-[#FB4D6B] rec-dot"></span>
+              <span id="rec-status-text" class="text-xs font-bold uppercase tracking-wider text-white/85">Ready to Record</span>
+            </div>
+            <div id="exam-timer" class="font-mono text-2xl font-extrabold px-4 py-1.5 rounded-xl bg-white/12 border border-white/25 text-white tracking-wider">00:00</div>
+          </div>
+
+          <div id="exam-timer-bar-wrap" class="exam-timer-bar-wrap" aria-hidden="true">
+            <div id="exam-timer-bar" class="exam-timer-bar" style="width:100%;"></div>
+          </div>
+
+          <canvas id="waveform-canvas" width="600" height="86"></canvas>
+
+          <div id="rec-btn-wrap" class="rec-btn-wrap">
+            <button id="btn-record-toggle" type="button" class="btn-red w-full py-3.5 px-5 text-sm inline-flex items-center justify-center gap-2 relative z-10">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+              <span id="btn-record-label">Start Recording</span>
+            </button>
+          </div>
+
+          <div id="live-draft-box" class="rounded-2xl p-4 space-y-1 bg-white/10 border border-white/15">
+            <div class="text-[11px] font-bold text-white/75">Live Draft Preview (chỉ tham khảo — AI chấm từ audio thật)</div>
+            <p id="live-draft-text" class="text-sm text-white/95 italic min-h-[2rem]">Nhấn Start Recording và bắt đầu nói...</p>
+          </div>
+
+          <div class="pt-3 border-t border-white/15 flex items-center justify-between gap-3">
+            <button id="btn-prev-q" type="button" class="px-4 py-2.5 rounded-full border border-white/25 text-white text-xs font-bold hover:bg-white/10 disabled:opacity-40">Previous</button>
+            <button id="btn-next-q" type="button" class="btn-blue px-6 py-2.5 text-sm inline-flex items-center gap-2">
+              <span id="btn-next-label">Next Question</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 3: HORIZONTAL BAND GRADING REPORT                    -->
+  <!-- ========================================================= -->
+  <section id="results-view" class="hidden studio-wave-backdrop">
+    <div id="results-wave-slot" class="code-wave-layer" aria-hidden="true"></div>
+    <div class="page-container pt-2 pb-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button id="btn-back-dashboard" type="button" class="btn-outline px-4 py-2 text-xs inline-flex items-center gap-1.5">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Studio
+        </button>
+        <span id="res-model-tag" class="font-mono text-xs font-bold px-3.5 py-1.5 rounded-full" style="background: var(--blue-soft); color: var(--blue);"></span>
+      </div>
+
+      <div id="res-summary-mount" class="studio-card p-6 sm:p-8 space-y-6"></div>
+      <div id="res-details-mount" class="space-y-6"></div>
+    </div>
+  </section>
+
+  <!-- Real Exam 4-Step Pre-Check Modal (§4.2) -->
+  <div id="precheck-modal" class="hidden fixed inset-0 z-[1200] flex items-center justify-center p-4" style="background: var(--overlay); backdrop-filter: blur(4px);">
+    <div class="studio-card max-w-lg w-full overflow-hidden">
+      <div class="px-6 py-4 flex items-center justify-between bg-[#0B5CFF] text-white">
+        <div>
+          <h3 class="font-extrabold text-base">Kiểm tra trước khi vào Real Exam</h3>
+          <p class="text-xs text-white/80">11–14 phút · Không tạm dừng · Không ghi âm lại</p>
+        </div>
+        <button id="btn-close-precheck" type="button" class="p-1 hover:bg-white/15 rounded-lg" aria-label="Đóng"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="precheck-step" id="pc-step-mic">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-sm" style="color:var(--ink);">1. Micro &amp; âm lượng</strong>
+            <span id="pc-mic-badge" class="font-mono text-[11px] font-bold" style="color:var(--ink-muted);">Chưa kiểm</span>
+          </div>
+          <p class="text-xs" style="color:var(--ink-muted);">Hãy bấm Kiểm micro rồi đọc rõ câu: <strong>“Testing, one, two, three”</strong>.</p>
+          <div class="precheck-meter"><div id="pc-mic-bar" class="precheck-meter-fill" style="width:0%;"></div></div>
+          <button id="btn-pc-mic" type="button" class="btn-outline px-3.5 py-1.5 text-xs">Kiểm micro</button>
+        </div>
+
+        <div class="precheck-step" id="pc-step-spk">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-sm" style="color:var(--ink);">2. Loa &amp; giọng giám khảo</strong>
+            <span id="pc-spk-badge" class="font-mono text-[11px] font-bold" style="color:var(--ink-muted);">Chưa xác nhận</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-pc-listen" type="button" class="btn-outline px-3.5 py-1.5 text-xs">Nghe giọng giám khảo</button>
+            <button id="btn-pc-confirm-spk" type="button" class="btn-blue px-3.5 py-1.5 text-xs">Đã nghe rõ</button>
+          </div>
+        </div>
+
+        <div class="precheck-step" id="pc-step-key">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-sm" style="color:var(--ink);">3. Kết nối Gemini API Key</strong>
+            <span id="pc-key-badge" class="font-mono text-[11px] font-bold" style="color:var(--ink-muted);">Chưa kiểm</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-pc-key" type="button" class="btn-outline px-3.5 py-1.5 text-xs">Thử kết nối Key</button>
+            <button id="btn-pc-open-key" type="button" class="text-xs font-bold hover:underline" style="color:var(--blue);">Mở cài đặt Key</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl p-3 text-xs" style="background:var(--red-soft);border:1px solid var(--red-border);color:var(--ink);">
+          <strong>4. Quy tắc thi thật:</strong> Bài thi kéo dài 11–14 phút, không tạm dừng, không ghi âm lại, không hiện gợi ý hay bản nháp. Thoát giữa chừng sẽ mất bài.
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t" style="border-color:var(--border);">
+          <button id="btn-pc-cancel" type="button" class="btn-outline px-4 py-2 text-xs">Huỷ</button>
+          <button id="btn-pc-enter" type="button" class="btn-red px-5 py-2 text-xs disabled:opacity-40" disabled>Vào phòng thi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Groq Fallback Consent Modal (§5.10) -->
+  <div id="groq-fallback-modal" class="hidden fixed inset-0 z-[1250] flex items-center justify-center p-4" style="background: var(--overlay); backdrop-filter: blur(4px);">
+    <div class="studio-card max-w-md w-full p-6 space-y-4">
+      <h3 class="text-base font-extrabold" style="color:var(--ink);">Gemini đang quá tải</h3>
+      <p id="groq-fallback-text" class="text-sm" style="color:var(--ink-body);">Gemini đang quá tải hoặc gặp lỗi máy chủ. Bạn muốn chấm tạm bằng Groq (không có điểm phát âm và band tổng) hay đợi?</p>
+      <div class="flex justify-end gap-2">
+        <button id="btn-fb-wait" type="button" class="btn-outline px-4 py-2 text-xs">Đợi / Huỷ</button>
+        <button id="btn-fb-groq" type="button" class="btn-blue px-4 py-2 text-xs">Chấm tạm bằng Groq</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay (with Cancel button per §7.1!) -->
+  <div id="loading-overlay" class="hidden fixed inset-0 z-[1200] flex items-center justify-center p-4" style="background: var(--overlay); backdrop-filter: blur(4px);">
+    <div class="studio-card max-w-sm w-full p-8 text-center space-y-4">
+      <div class="w-11 h-11 mx-auto rounded-full border-4 border-blue-200 border-t-[#0B5CFF] spinner"></div>
+      <h3 id="loading-title" class="text-lg font-extrabold" style="color: var(--ink);">AI Examiner is grading...</h3>
+      <p id="loading-text" class="text-sm font-medium" style="color: var(--ink-muted);">Đang kiểm tra dữ liệu âm thanh...</p>
+      <button id="btn-cancel-grade" type="button" class="btn-outline px-4 py-2 text-xs">Huỷ chấm</button>
+    </div>
+  </div>
+
+  <!-- Gemini API Settings Modal (§5.3 & §8.1) -->
+  <div id="api-modal" class="hidden fixed inset-0 z-[1200] flex items-center justify-center p-4" style="background: var(--overlay); backdrop-filter: blur(4px);">
+    <div class="studio-card max-w-lg w-full overflow-hidden">
+      <div class="px-6 py-4 flex items-center justify-between bg-[#0B5CFF] text-white">
+        <div>
+          <h3 class="font-extrabold text-base">Cài đặt API chấm điểm</h3>
+          <p class="text-xs text-white/80">Gửi key qua header bảo mật — không gắn lên URL.</p>
+        </div>
+        <button id="btn-close-api" type="button" class="p-1 hover:bg-white/15 rounded-lg" aria-label="Đóng"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="rounded-xl px-3.5 py-2.5 text-xs" style="background:var(--blue-soft);border:1px solid var(--blue-border);color:var(--ink-body);">
+          Âm thanh bài nói của bạn được gửi trực tiếp tới <strong>Google (Gemini)</strong> hoặc <strong>Groq</strong> để chấm. Khuyến nghị tạo API key riêng có giới hạn hạn mức.
+        </div>
+        <div>
+          <label for="input-api-key" class="block text-xs font-bold mb-1.5" style="color: var(--ink);">Google Gemini API Key</label>
+          <input id="input-api-key" type="password" placeholder="AIzaSy..." class="studio-input w-full px-3.5 py-2.5 text-sm font-mono" />
+        </div>
+        <div>
+          <label for="select-api-model" class="block text-xs font-bold mb-1.5" style="color: var(--ink);">Gemini Model</label>
+          <select id="select-api-model" class="studio-input w-full px-3.5 py-2.5 text-sm font-semibold">
+            <option value="gemini-3.8-flash">gemini-3.8-flash (Chấm chính · Khuyến nghị)</option>
+            <option value="gemini-3.6-flash">gemini-3.6-flash (Dự phòng)</option>
+          </select>
+        </div>
+        <div class="pt-3 border-t space-y-3" style="border-color: var(--border);">
+          <div>
+            <label for="input-groq-key" class="block text-xs font-bold mb-1.5" style="color: var(--ink);">Groq API Key <span class="font-normal" style="color: var(--ink-muted);">(Tùy chọn · Chấm tạm FC/LR/GRA, không có điểm phát âm)</span></label>
+            <input id="input-groq-key" type="password" placeholder="gsk_..." class="studio-input w-full px-3.5 py-2.5 text-sm font-mono" />
+          </div>
+          <div>
+            <label for="select-groq-model" class="block text-xs font-bold mb-1.5" style="color: var(--ink);">Groq Model (dự phòng khi Gemini quá tải)</label>
+            <select id="select-groq-model" class="studio-input w-full px-3.5 py-2.5 text-sm font-semibold">
+              <option value="openai/gpt-oss-120b">openai/gpt-oss-120b (Mạnh nhất · Free)</option>
+              <option value="qwen/qwen3.8-27b">qwen/qwen3.8-27b (Song ngữ Anh-Việt mượt · Free)</option>
+              <option value="openai/gpt-oss-20b">openai/gpt-oss-20b (Siêu nhanh · Free)</option>
+            </select>
+          </div>
+        </div>
+        <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer" style="color:var(--ink);">
+          <input id="chk-remember-key" type="checkbox" class="rounded" />
+          <span>Nhớ key trên máy này (bỏ chọn thì đóng tab sẽ tự xoá)</span>
+        </label>
+        <div id="api-test-msg" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-bold"></div>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border);">
+          <button id="btn-test-api" type="button" class="btn-outline px-4 py-2 text-xs">Test Connection</button>
+          <div class="flex items-center gap-2">
+            <button id="btn-clear-api" type="button" class="px-3 py-2 text-xs font-bold text-[#E11D48]">Clear</button>
+            <button id="btn-save-api" type="button" class="btn-blue px-5 py-2 text-xs">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personal History Drawer (NO delete-all button per §6.3! Fixed z-index > navbar!) -->
+  <div id="history-backdrop" class="hidden fixed inset-0" style="background: var(--overlay);"></div>
+  <aside id="history-drawer" class="fixed top-0 right-0 h-full max-w-full flex flex-col shadow-2xl transform translate-x-full transition-transform duration-200" style="background: var(--surface); border-left: 1px solid var(--border);" role="dialog" aria-label="Personal History">
+    <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border);">
+      <span class="font-extrabold text-base" style="color: var(--ink);">Personal History</span>
+      <button id="btn-close-history" type="button" class="p-1" style="color: var(--ink-muted);" aria-label="Đóng lịch sử"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div id="history-stats" class="px-4 pt-3 pb-2 space-y-2 border-b" style="border-color: var(--border);"></div>
+    <div id="history-list" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+  </aside>
+
+  <script src="assets/hero-character-data.js"></script>
+  <script src="assets/hero-lofi-bg.js"></script>
+  <script src="assets/hero-character.js"></script>
+  <script src="assets/silk-materials.js"></script>
+  <script src="assets/kawaii-stickers.js"></script>
+  <script src="assets/part1-frames.js"></script>
+  <script src="assets/audio-store.js"></script>
+  <script src="topics.js"></script>
+  <script src="assets/topics-beginner.js"></script>
+  <script src="assets/scoring-rubric.js"></script>
+  <script src="gemini.js"></script>
+  <script src="assets/groq-client.js"></script>
+  <script src="demo-reports.js"></script>
+  <script src="studio-app.js"></script>
+</body>
+</html>
